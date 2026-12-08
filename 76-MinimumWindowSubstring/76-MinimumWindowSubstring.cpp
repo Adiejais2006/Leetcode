@@ -1,40 +1,41 @@
-// Last updated: 11/1/2026, 1:54:13 PM
+// Last updated: 12/8/2026, 11:57:30 PM
 1class Solution {
-2public:
-3    string minWindow(string s, string t) {
-4        int n = s.size();
-5        int m = t.size();
-6        string ans = "";
-7        int l = 0;
-8        int r = 0;
-9        unordered_map<char, int> tmap, smap;
-10        for (char c : t)
-11            tmap[c]++;
-12        int matched = 0;
-13        int required = tmap.size();
-14        int minlen = INT_MAX;
-15        int start = -1;
-16        int end = -1;
-17        while (r < n) {
-18            char c = s[r];
-19            smap[c]++;
-20            if (tmap.count(c) && smap[c] == tmap[c])
-21                matched++;
-22            while (matched == required) {
-23                if (r - l + 1 < minlen) {
-24                    start = l;
-25                    end = r - l + 1;
-26                    minlen = r - l + 1;
-27                }
-28                smap[s[l]]--;
-29                if (tmap.count(s[l]) && smap[s[l]] < tmap[s[l]])
-30                    matched--;
-31
-32                l++;
-33            }
-34            r++;
+2    bool valid(vector<int>& need, vector<int>& have) {
+3        for (int i = 0; i < 256; i++) {
+4            if (need[i] > have[i])
+5                return false;
+6        }
+7        return true;
+8    }
+9public:
+10    string minWindow(string s, string t) {
+11        int n = s.size();
+12        int m = t.size();
+13        if (m > n)
+14            return ""; 
+15        vector<int> need(256, 0);
+16        vector<int> have(256, 0);
+17        for (auto it : t) {
+18            need[it]++;
+19        }
+20        int l = 0;
+21        int start = -1;
+22        int end = -1;
+23        int len = INT_MAX;
+24        for (int r = 0; r < n; r++) {
+25            have[s[r]]++;
+26            while (valid(need, have)) {
+27                if (len > r - l + 1) {
+28                    len = r - l + 1;
+29                    start = l;
+30                    end = r;
+31                }
+32                have[s[l]]--;
+33                l++;
+34            }
 35        }
-36        if(start==-1) return "";
-37        return s.substr(start, end);
-38    }
-39};
+36        if (start == -1)
+37            return "";
+38        return s.substr(start, len);
+39    }
+40};
