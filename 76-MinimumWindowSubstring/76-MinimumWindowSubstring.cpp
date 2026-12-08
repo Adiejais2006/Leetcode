@@ -1,41 +1,42 @@
-// Last updated: 12/8/2026, 11:57:30 PM
+// Last updated: 12/9/2026, 12:10:58 AM
 1class Solution {
-2    bool valid(vector<int>& need, vector<int>& have) {
-3        for (int i = 0; i < 256; i++) {
-4            if (need[i] > have[i])
-5                return false;
-6        }
-7        return true;
-8    }
-9public:
-10    string minWindow(string s, string t) {
-11        int n = s.size();
-12        int m = t.size();
-13        if (m > n)
-14            return ""; 
-15        vector<int> need(256, 0);
-16        vector<int> have(256, 0);
-17        for (auto it : t) {
-18            need[it]++;
-19        }
-20        int l = 0;
-21        int start = -1;
-22        int end = -1;
-23        int len = INT_MAX;
-24        for (int r = 0; r < n; r++) {
-25            have[s[r]]++;
-26            while (valid(need, have)) {
-27                if (len > r - l + 1) {
-28                    len = r - l + 1;
-29                    start = l;
-30                    end = r;
-31                }
-32                have[s[l]]--;
-33                l++;
-34            }
-35        }
-36        if (start == -1)
-37            return "";
-38        return s.substr(start, len);
-39    }
-40};
+2public:
+3    string minWindow(string s, string t) {
+4        int n = s.size();
+5        int m = t.size();
+6        if (m > n)
+7            return "";
+8        vector<int> need(256, 0);
+9        vector<int> have(256, 0);
+10        int req = 0;
+11        for (auto it : t) {
+12            if (need[it] == 0)
+13                req++;
+14            need[it]++;
+15        }
+16        int l = 0;
+17        int start = -1;
+18        int end = -1;
+19        int len = INT_MAX;
+20        int match = 0;
+21        for (int r = 0; r < n; r++) {
+22            have[s[r]]++;
+23            if (need[s[r]] == have[s[r]])
+24                match++;
+25            while (match == req) {
+26                if (len > r - l + 1) {
+27                    len = r - l + 1;
+28                    start = l;
+29                    end = r;
+30                }
+31                have[s[l]]--;
+32                if (have[s[l]] < need[s[l]])
+33                    match--;
+34                l++;
+35            }
+36        }
+37        if (start == -1)
+38            return "";
+39        return s.substr(start, len);
+40    }
+41};
