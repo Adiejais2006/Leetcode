@@ -1,4 +1,4 @@
-// Last updated: 11/18/2026, 1:50:48 PM
+// Last updated: 12/9/2026, 2:15:36 AM
 1class Solution {
 2public:
 3    int findDuplicate(vector<int>& nums) {
@@ -7,7 +7,7 @@
 6        do {
 7            slow = nums[slow];
 8            fast = nums[nums[fast]];
-9        } while (slow != fast);
+9        } while (fast != slow);
 10        slow = 0;
 11        while (slow != fast) {
 12            slow = nums[slow];
@@ -16,3 +16,4 @@
 15        return slow;
 16    }
 17};
+18
