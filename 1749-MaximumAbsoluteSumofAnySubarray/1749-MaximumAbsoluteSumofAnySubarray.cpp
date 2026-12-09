@@ -1,16 +1,16 @@
-// Last updated: 12/9/2026, 2:27:50 PM
+// Last updated: 12/9/2026, 2:33:06 PM
 1class Solution {
 2public:
 3    int maxAbsoluteSum(vector<int>& nums) {
-4        int maxsum = 0;
-5        int minsum = 0;
-6        int sum = 0;
-7        for (int num : nums) {
-8            sum += num;
-9            maxsum = max(sum, maxsum);
-10            minsum = min(sum, minsum);
+4        int maxSum = 0, minSum = 0;
+5        int currMax = 0, currMin = 0;
+6        for (int num : nums) {
+7            currMax = max(num, currMax + num);
+8            maxSum = max(maxSum, currMax);
+9            currMin = min(num, currMin + num);
+10            minSum = min(minSum, currMin);
 11        }
-12        return maxsum - minsum;
+12        return max(maxSum, abs(minSum));
 13    }
 14};
 15
