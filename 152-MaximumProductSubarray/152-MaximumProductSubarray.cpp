@@ -1,4 +1,4 @@
-// Last updated: 11/6/2026, 6:34:20 PM
+// Last updated: 12/9/2026, 1:12:57 PM
 1class Solution {
 2public:
 3    int maxProduct(vector<int>& nums) {
