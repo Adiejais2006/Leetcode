@@ -1,19 +1,14 @@
-// Last updated: 7/18/2026, 2:07:15 PM
-class Solution {
-public:
-    int maxSubArray(vector<int>& nums) {
-          int sum = 0 ;
-        int n = nums.size();
-        if(n==0) return 0 ;
-        int ans = INT_MIN;
-        for(int i =0 ; i<n ; i++){
-
-            sum = sum +nums[i];
-            if(sum>ans) ans = max(ans , sum);
-            if(sum<0) sum = 0 ;
-
-        }
-
-        return ans ;
-    }
-};
+// Last updated: 12/9/2026, 1:05:00 PM
+1class Solution {
+2public:
+3    int maxSubArray(vector<int>& nums) {
+4        int ans = nums[0];
+5        int best = nums[0]; 
+6        int n = nums.size();
+7        for(int i = 1 ; i<n ; i++){
+8            best = max(best + nums[i] , nums[i]);
+9            ans=max(ans,best);
+10        }
+11        return ans ;
+12    }
+13};
