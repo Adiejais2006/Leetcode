@@ -1,4 +1,4 @@
-// Last updated: 10/28/2026, 6:16:28 PM
+// Last updated: 12/10/2026, 10:34:57 PM
 1class Solution {
 2public:
 3    vector<int> nextGreaterElements(vector<int>& nums) {
