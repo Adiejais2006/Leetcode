@@ -1,4 +1,4 @@
-// Last updated: 12/10/2026, 9:23:45 PM
+// Last updated: 12/10/2026, 9:23:49 PM
 1class Solution {
 2public:
 3    int numSubarrayProductLessThanK(vector<int>& nums, int k) {
