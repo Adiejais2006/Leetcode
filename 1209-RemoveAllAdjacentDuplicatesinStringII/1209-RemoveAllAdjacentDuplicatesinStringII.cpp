@@ -1,26 +1,32 @@
-// Last updated: 11/5/2026, 3:15:17 PM
+// Last updated: 12/10/2026, 11:46:34 PM
 1class Solution {
 2public:
 3    string removeDuplicates(string s, int k) {
-4
-5        stack<pair<char, int>> st;
-6        for (int i = 0; i < s.size(); i++) {
-7            if (!st.empty() && st.top().first == s[i]) {
-8                st.push({s[i], st.top().second + 1});
-9            } else {
-10                st.push({s[i], 1});
-11            }
-12            if (st.top().second == k)
-13                for (int i = 0; i < k; i++) {
-14                    st.pop();
-15                }
-16        }
-17        string ans = "";
-18        while (!st.empty()) {
-19            ans += st.top().first;
-20            st.pop();
-21        }
-22        reverse(ans.begin(), ans.end());
-23        return ans;
-24    }
-25};
+4        int n = s.size();
+5        string ans = "";
+6        stack<pair<char, int>> st;
+7        for (int i = 0; i < n; i++) {
+8            if (!st.empty() && s[i] == st.top().first &&
+9                st.top().second == k - 1) {
+10                st.pop();
+11                continue;
+12            }
+13            if (!st.empty() && st.top().first == s[i]) {
+14                auto [val, fre] = st.top();
+15                st.pop();
+16                st.push({val, fre + 1});
+17            } else
+18                st.push({s[i], 1});
+19        }
+20        while (!st.empty()) {
+21            int time = st.top().second;
+22            while (time > 0) {
+23                ans += st.top().first;
+24                time--;
+25            }
+26            st.pop();
+27        }
+28        reverse(ans.begin(), ans.end());
+29        return ans;
+30    }
+31};
