@@ -1,4 +1,4 @@
-// Last updated: 7/21/2026, 12:11:15 AM
+// Last updated: 12/11/2026, 10:38:01 PM
 1class Solution {
 2public:
 3    int findPeakElement(vector<int>& nums) {
