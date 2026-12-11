@@ -1,32 +1,29 @@
-// Last updated: 12/12/2026, 1:00:18 AM
+// Last updated: 12/12/2026, 1:00:59 AM
 1class Solution {
-2    long long hrteller(int number, vector<int>& piles) {
-3        long long time = 0;
-4        for (int i = 0; i < piles.size(); i++) {
-5            time += ((piles[i] + number - 1) / number);
-6        }
-7        return time;
-8    }
-9
-10public:
-11    int minEatingSpeed(vector<int>& piles, int h) {
-12        int n = piles.size();
-13        int maxu = 0;
-14        for (auto it : piles)
-15            maxu = max(maxu, it);
-16        int low = 1;
-17        int high = maxu;
-18        int ans = INT_MAX;
-19        while (low <= high) {
-20            int mid = low + (high - low) / 2;
-21            long long consumehours = hrteller(mid, piles);
-22            if (consumehours > h) {
-23                low = mid + 1;
-24            } else {
-25                ans = min(ans, mid);
-26                high = mid - 1;
-27            }
-28        }
-29        return ans;
-30    }
-31};
+2    bool helper(int k, vector<int>& piles, int h) {
+3
+4        unsigned long long time = 0;
+5        for (auto it : piles) {
+6            time += (it + k - 1) / k;
+7        }
+8        if (time <= h)
+9            return true;
+10        return false;
+11    }
+12
+13public:
+14    int minEatingSpeed(vector<int>& piles, int h) {
+15        int high = INT_MIN;
+16        for(auto it:piles) high =max(it,high);
+17        int low = 1 ; 
+18        while(low<=high){
+19            int mid = low + (high-low)/ 2 ; 
+20            bool hrs = helper(mid ,piles,h);
+21            if(!hrs){
+22                low = mid+ 1 ;
+23            }
+24            else high = mid-1;
+25        }
+26        return low;
+27    }
+28};
