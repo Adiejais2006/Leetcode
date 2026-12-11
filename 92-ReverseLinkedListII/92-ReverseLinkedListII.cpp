@@ -1,4 +1,4 @@
-// Last updated: 12/11/2026, 2:18:45 PM
+// Last updated: 12/11/2026, 2:18:56 PM
 1class Solution {
 2    ListNode* reverse(ListNode* head) {
 3        ListNode* prev = nullptr;
