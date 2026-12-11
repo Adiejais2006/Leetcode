@@ -1,63 +1,36 @@
-// Last updated: 8/18/2026, 3:20:35 PM
-1
-2class Solution {
-3    ListNode* reverse(ListNode* head) {
-4        ListNode* prev = NULL;
-5        ListNode* curr = head;
-6        while (curr != NULL) {
-7            ListNode* nextNode = curr->next;
-8            curr->next = prev;
-9            prev = curr;
-10            curr = nextNode;
-11        }
-12        return prev;
-13    }
-14
-15public:
-16    ListNode* reverseBetween(ListNode* head, int left, int right) {
-17
-18        ListNode* temp = head;
-19        ListNode* leftt = NULL;
-20        ListNode* rightt = NULL;
-21        ListNode* leftprev = NULL;
-22        ListNode* rightNext = NULL;
-23
-24        int pos = 1;
-25
-26        while (temp != NULL) {
-27            if (pos == left)
-28                break;
-29
-30            leftprev = temp;
-31            temp = temp->next;
-32            pos++;
-33        }
-34
-35        leftt = temp;
-36
-37        temp = head;
-38        pos = 1;
-39
-40        while (temp != NULL) {
-41            if (pos == right)
-42                break;
-43
-44            temp = temp->next;
-45            pos++;
-46        }
-47
-48        rightt = temp;
-49        rightNext = temp->next;
-50        if (leftprev != NULL)
-51            leftprev->next = NULL;
-52        rightt->next = NULL;
-53
-54        ListNode* revHead = reverse(leftt);
-55        if (leftprev != NULL)
-56            leftprev->next = revHead;
-57            else head =revHead;
-58        leftt->next = rightNext;
-59
-60        return head;
-61    }
-62};
+// Last updated: 12/11/2026, 2:18:45 PM
+1class Solution {
+2    ListNode* reverse(ListNode* head) {
+3        ListNode* prev = nullptr;
+4        ListNode* curr = head;
+5        while (curr != nullptr) {
+6            ListNode* nextNode = curr->next;
+7            curr->next = prev;
+8            prev = curr;
+9            curr = nextNode;
+10        }
+11        return prev;
+12    }
+13public:
+14    ListNode* reverseBetween(ListNode* head, int left, int right) {
+15        if (!head || left == right) return head;
+16        ListNode dummy(0);
+17        dummy.next = head;
+18        ListNode* leftPrev = &dummy;
+19        for (int i = 1; i < left; i++) {
+20            leftPrev = leftPrev->next;
+21        }
+22        ListNode* leftt = leftPrev->next;
+23        ListNode* rightt = leftt;
+24        for (int i = left; i < right; i++) {
+25            rightt = rightt->next;
+26        }
+27        ListNode* rightNext = rightt->next;
+28        rightt->next = nullptr;
+29        ListNode* revHead = reverse(leftt);
+30        leftPrev->next = revHead;
+31        leftt->next = rightNext;
+32        return dummy.next;
+33    }
+34};
+35
