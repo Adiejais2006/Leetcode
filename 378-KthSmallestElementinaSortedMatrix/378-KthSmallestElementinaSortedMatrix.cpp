@@ -1,38 +1,38 @@
-// Last updated: 7/22/2026, 12:15:26 AM
+// Last updated: 12/12/2026, 4:35:01 PM
 1class Solution {
-2    int helper(vector<vector<int>>& matrix, int mid) {
+2    int helper(int mid, vector<vector<int>>& matrix, int k) {
 3        int n = matrix.size();
-4        int i = n - 1;
-5        int j = 0;
-6        int cnt = 0;
-7        while (i >= 0 && j < n) {
-8            if (matrix[i][j] <= mid) {
-9                cnt += i + 1;
-10                j++;
-11            } else {
-12                i--;
-13            }
-14        }
-15        return cnt;
-16    }
-17
-18public:
-19    int kthSmallest(vector<vector<int>>& matrix, int k) {
-20        int n = matrix.size();
-21        int low = matrix[0][0];
-22        int high = matrix[n - 1][n - 1];
-23
-24        while (low <= high) {
-25            int mid = low + (high - low) / 2;
-26
-27            int cnt = helper(matrix, mid);
-28
-29            if (cnt >= k)
-30                high = mid - 1;
-31            else
-32                low = mid + 1;
-33        }
-34
-35        return low;
+4        int m = matrix[0].size();
+5        int col = 0;
+6        int row = n - 1;
+7        int ans = 0;
+8        while (col < m && row >= 0) {
+9            if (matrix[row][col] <= mid) {
+10                ans += row + 1;
+11                col++;
+12            } else {
+13                row--;
+14            }
+15        }
+16        return ans;
+17    }
+18
+19public:
+20    int kthSmallest(vector<vector<int>>& matrix, int k) {
+21        int n = matrix.size();
+22        int m = matrix[0].size();
+23        int l = matrix[0][0];
+24        int h = matrix[n - 1][m - 1];
+25        int ans = -1;
+26        while (l <= h) {
+27            int mid = l + (h - l) / 2;
+28            int rank = helper(mid, matrix, k);
+29            if (rank >= k) {
+30                ans = mid;
+31                h = mid - 1;
+32            } else
+33                l = mid + 1;
+34        }
+35        return ans;
 36    }
 37};
