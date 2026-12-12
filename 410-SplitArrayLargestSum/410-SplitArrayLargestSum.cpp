@@ -1,4 +1,4 @@
-// Last updated: 12/12/2026, 3:16:36 PM
+// Last updated: 12/12/2026, 3:16:42 PM
 1class Solution {
 2    int stduent(const vector<int>& a, int maxSum) {
 3        int subarrays = 1;
