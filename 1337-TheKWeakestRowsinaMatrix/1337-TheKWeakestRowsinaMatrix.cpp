@@ -1,22 +1,20 @@
-// Last updated: 12/12/2026, 10:37:09 PM
+// Last updated: 12/12/2026, 10:43:07 PM
 1class Solution {
 2public:
 3    vector<int> kWeakestRows(vector<vector<int>>& mat, int k) {
-4        int n = mat.size();
-5        int m = mat[0].size();
-6        vector<vector<int>>ans;
-7        for(int i = 0 ; i<n ; i++){
-8            int sum = 0 ; 
-9            for(int j = 0 ; j<m ; j++){
-10                sum+=mat[i][j];
-11            }
-12            ans.push_back({sum,i});
-13        }
-14        sort(ans.begin() , ans.end());
-15       vector<int>ans2;
-16        for(int i = 0 ; i< k ; i++){
-17            ans2.push_back(ans[i][1]);
-18        }
-19        return ans2;
-20    }
-21};
+4        priority_queue<pair<int, int>> pq;
+5        for (int i = 0; i < mat.size(); i++) {
+6            int strength = accumulate(mat[i].begin(), mat[i].end(), 0);
+7            pq.push({strength, i});
+8            if (pq.size() > k) {
+9                pq.pop();
+10            }
+11        }
+12        vector<int> ans(k);
+13        for (int i = k - 1; i >= 0; i--) {
+14            ans[i] = pq.top().second;
+15            pq.pop();
+16        }
+17        return ans;
+18    }
+19};
