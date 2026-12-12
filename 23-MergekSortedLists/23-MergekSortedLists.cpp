@@ -1,27 +1,29 @@
-// Last updated: 9/1/2026, 12:49:49 AM
-1class Solution {
-2    struct comp {
-3        bool operator()(ListNode* a, ListNode* b) { return a->val > b->val; }
-4    };
-5
-6public:
-7    ListNode* mergeKLists(vector<ListNode*>& lists) {
-8        priority_queue<ListNode*, vector<ListNode*>, comp> pq;
-9        for (auto it : lists)
-10            if (it != NULL)
-11                pq.push(it);
-12        ListNode* dummy = new ListNode(-1);
-13        ListNode* newHead = dummy;
-14        while (!pq.empty()) {
-15
-16            auto it = pq.top();
-17            pq.pop();
-18            ListNode* nextNode = new ListNode(it->val);
-19            dummy->next = nextNode;
-20            dummy = nextNode;
-21            if (it->next != NULL)
-22                pq.push(it->next);
-23        }
-24        return newHead->next;
-25    }
-26};
+// Last updated: 12/13/2026, 2:02:37 AM
+1
+2class Solution {
+3    struct cmp {
+4        bool operator()(ListNode* a, ListNode* b) { return a->val > b->val; }
+5    };
+6
+7public:
+8    ListNode* mergeKLists(vector<ListNode*>& lists) {
+9        ListNode* newHead = new ListNode(-1);
+10        ListNode* dummy = newHead;
+11        priority_queue<ListNode*, vector<ListNode*>, cmp> pq;
+12        for (auto it : lists) {
+13            if (it)
+14                pq.push(it);
+15        }
+16        while (!pq.empty()) {
+17            auto node = pq.top();
+18            pq.pop();
+19            dummy->next = node;
+20            dummy = node;
+21            if (node->next != NULL) {
+22                node = node->next;
+23                pq.push(node);
+24            }
+25        }
+26        return newHead->next;
+27    }
+28};
