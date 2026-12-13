@@ -1,25 +1,27 @@
-// Last updated: 7/18/2026, 2:07:27 PM
-class Solution {void func( int sum , int ind, vector<int>&nums , vector<int> &temp , vector<vector<int>> &ans ){
-        if(sum==0){
-            ans.push_back(temp);
-            return;
-        }
-        if(sum<0) return;
-        if(ind==nums.size()){
-            return;
-        }
-
-        func(sum , ind+1 , nums, temp,ans);
-        temp.push_back(nums[ind]);
-        func(sum - nums[ind], ind,nums , temp,ans  );
-        temp.pop_back();
-
-    }
-public:
-    vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
-         vector<vector<int>> ans;
-        vector<int> temp;
-        func(target ,0 , candidates , temp , ans);
-        return ans ;
-    }
-};
+// Last updated: 12/13/2026, 10:45:15 PM
+1class Solution {
+2    void func(int i, vector<int>& nums, vector<vector<int>>& ans,
+3              vector<int>& temp, int target) {
+4        int n = nums.size();
+5        if (i == n) {
+6            if (target == 0) {
+7                ans.push_back(temp);
+8            }
+9            return;
+10        }
+11        if (target >= nums[i]) {
+12            temp.push_back(nums[i]);
+13            func(i, nums, ans, temp, target - nums[i]);
+14            temp.pop_back();
+15        }
+16        func(i + 1, nums, ans, temp, target);
+17    }
+18
+19public:
+20    vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
+21        vector<vector<int>> ans;
+22        vector<int> temp;
+23        func(0, candidates, ans, temp, target);
+24        return ans;
+25    }
+26};
