@@ -1,26 +1,25 @@
-// Last updated: 12/14/2026, 12:13:06 AM
-1class Solution {  void func(int ind, int sum, vector<int> &temp, vector<vector<int>> &ans,
-2              int k) {
-3        if (sum == 0 && temp.size() == k) {
-4            ans.push_back(temp);
-5            return;
-6        }
-7        if (sum < 0 || temp.size() > k || ind > 9) {
-8            return;
-9        }
-10            // not pickc
-11        func(ind + 1, sum, temp, ans, k);
-12        // pick
-13        temp.push_back(ind);
-14        func(ind + 1, sum - ind, temp, ans, k);
-15        temp.pop_back();
-16    }
-17
-18public:
-19    vector<vector<int>> combinationSum3(int k, int n) {
-20         vector<vector<int>> ans;
-21        vector<int> temp;
-22        func(1, n, temp, ans, k);
-23        return ans;
-24    }
-25};
+// Last updated: 12/14/2026, 12:13:32 AM
+1class Solution {
+2    void func(int ind, int n, vector<int>& temp, vector<vector<int>>& ans,
+3              int k) {
+4            if(k==0){
+5                if(n==0){
+6                    ans.push_back(temp);
+7                }
+8                return ;
+9            }
+10            if(ind>9)return;
+11            func(ind+1 , n ,temp,ans,k);
+12            temp.push_back(ind);
+13            func(ind+1 , n-ind ,temp,ans,k-1);
+14            temp.pop_back();
+15    }
+16
+17public:
+18    vector<vector<int>> combinationSum3(int k, int n) {
+19        vector<vector<int>> ans;
+20        vector<int> temp;
+21        func(1, n, temp, ans, k);
+22        return ans;
+23    }
+24};
