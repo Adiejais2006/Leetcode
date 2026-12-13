@@ -1,4 +1,4 @@
-// Last updated: 12/13/2026, 11:27:42 PM
+// Last updated: 12/13/2026, 11:55:40 PM
 1class Solution {
 2    void func(int i, int target, vector<int>& candidates,
 3              vector<vector<int>>& ans, vector<int>& temp) {
@@ -9,14 +9,14 @@
 8            }
 9            return;
 10        }
-11
-12        if (target >= candidates[i]) {
-13            temp.push_back(candidates[i]);
-14            func(i + 1, target - candidates[i], candidates, ans, temp);
-15            while (i < n-1 && candidates[i] == candidates[i + 1])
-16                i++;
-17            temp.pop_back();
-18        }
+11        if (target >= candidates[i]) {
+12            temp.push_back(candidates[i]);
+13            func(i + 1, target - candidates[i], candidates, ans, temp);
+14
+15            temp.pop_back();
+16        }
+17        while (i < n - 1 && candidates[i] == candidates[i + 1])
+18            i++;
 19        func(i + 1, target, candidates, ans, temp);
 20    }
 21
