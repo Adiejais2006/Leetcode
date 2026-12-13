@@ -1,28 +1,31 @@
-// Last updated: 12/13/2026, 11:26:21 PM
-1class Solution {  void func(int ind, int sum, vector<int>& nums, vector<int>& temp,
-2              vector<vector<int>>& ans) {
-3        if (sum == 0) {
-4            ans.push_back(temp);
-5            return;
-6        }
-7        if (ind == nums.size() || sum < 0) return;
-8
-9        // NOT PICK (skip all duplicates)
-10        int next = ind + 1;
-11        while (next < nums.size() && nums[next] == nums[ind]) next++;
-12        func(next, sum, nums, temp, ans);
-13        // PICK
-14        temp.push_back(nums[ind]);
-15        func(ind + 1, sum - nums[ind], nums, temp, ans);
-16        temp.pop_back();
-17
-18    }
-19public:
-20    vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {
-21          sort(candidates.begin(), candidates.end());
-22        vector<vector<int>> ans;
-23        vector<int> temp;
-24        func(0, target, candidates, temp, ans);
-25        return ans;
-26    }
-27};
+// Last updated: 12/13/2026, 11:27:42 PM
+1class Solution {
+2    void func(int i, int target, vector<int>& candidates,
+3              vector<vector<int>>& ans, vector<int>& temp) {
+4        int n = candidates.size();
+5        if (i == n) {
+6            if (target == 0) {
+7                ans.push_back(temp);
+8            }
+9            return;
+10        }
+11
+12        if (target >= candidates[i]) {
+13            temp.push_back(candidates[i]);
+14            func(i + 1, target - candidates[i], candidates, ans, temp);
+15            while (i < n-1 && candidates[i] == candidates[i + 1])
+16                i++;
+17            temp.pop_back();
+18        }
+19        func(i + 1, target, candidates, ans, temp);
+20    }
+21
+22public:
+23    vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {
+24        sort(candidates.begin(), candidates.end());
+25        vector<vector<int>> ans;
+26        vector<int> temp;
+27        func(0, target, candidates, ans, temp);
+28        return ans;
+29    }
+30};
