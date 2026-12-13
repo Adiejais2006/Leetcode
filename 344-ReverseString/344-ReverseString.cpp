@@ -1,11 +1,13 @@
-// Last updated: 7/20/2026, 1:21:49 AM
+// Last updated: 12/13/2026, 5:05:02 PM
 1class Solution {
-2public:
-3    void reverseString(vector<char>& s) {
-4        int i = 0;
-5
-6        int j = s.size() - 1;
-7        while (i < j)
-8            swap(s[i++], s[j--]);
-9    }
-10};
+2    void func(int i , int j ,vector<char>& s ){
+3        if(i>=j)return ; 
+4        swap(s[i],s[j]);
+5        return func(i+1,j-1,s);
+6    }
+7public:
+8    void reverseString(vector<char>& s) {
+9        int n = s.size(); 
+10        func(0,n-1,s);
+11    }
+12};
