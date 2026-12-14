@@ -1,16 +1,25 @@
-// Last updated: 12/14/2026, 3:21:30 PM
+// Last updated: 12/14/2026, 4:06:00 PM
 1
 2class Solution {
-3public:
-4    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-5        if(root==NULL) return NULL;
-6        if(root==p || root==q)return root;
-7        TreeNode* left= lowestCommonAncestor(root->left,p,q);
-8        TreeNode* right= lowestCommonAncestor(root->right,p,q);
-9        if(left && right)return root;
-10        if(!left){
-11            return right;
-12        }
-13        else return left;
-14    }
-15};
+3    int func(TreeNode* root, TreeNode* p, TreeNode* q, TreeNode* &ans) {
+4        if (root == NULL)
+5            return 0;
+6        int left = func(root->left, p, q, ans);
+7        int right = func(root->right, p, q, ans);
+8        int self = 0;
+9        if (root == p || root == q)
+10            self = 1;
+11        int total = self + left + right;
+12        if (total == 2 && ans==NULL) {
+13            ans = root;
+14        }
+15        return total;
+16    }
+17
+18public:
+19    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+20        TreeNode* ans = NULL;
+21        func(root, p, q, ans);
+22        return ans;
+23    }
+24};
