@@ -1,4 +1,4 @@
-// Last updated: 9/6/2026, 8:45:28 PM
+// Last updated: 12/14/2026, 5:05:48 PM
 1class Solution {
 2public:
 3    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
