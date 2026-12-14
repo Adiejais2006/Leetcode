@@ -1,4 +1,4 @@
-// Last updated: 9/6/2026, 4:49:27 PM
+// Last updated: 12/15/2026, 1:05:22 AM
 1
 2class Solution {
 3    bool isLeaf(TreeNode* root) {
@@ -6,22 +6,22 @@
 5            return true;
 6        return false;
 7    }
-8
-9    void func(TreeNode* root, int& ans, int number) {
-10        if (root == NULL)
-11            return;
-12        number = number * 10 + root->val;
-13        if (isLeaf(root)) {
-14            ans += number;
+8    void func(TreeNode* root, int sum, int& ans) {
+9        if (!root)
+10            return;
+11        sum = sum * 10 + root->val;
+12        if (isLeaf(root)) {
+13            ans += sum;
+14            return;
 15        }
-16        func(root->left, ans, number);
-17        func(root->right, ans, number);
+16        func(root->left, sum, ans);
+17        func(root->right, sum, ans);
 18    }
 19
 20public:
 21    int sumNumbers(TreeNode* root) {
 22        int ans = 0;
-23        func(root, ans, 0);
+23        func(root, 0, ans);
 24        return ans;
 25    }
 26};
