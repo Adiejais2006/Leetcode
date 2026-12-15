@@ -1,23 +1,17 @@
-// Last updated: 12/15/2026, 9:23:03 PM
-1class Solution {
-2    void pushAll(TreeNode* root, stack<TreeNode*>& st) {
-3        while (root != NULL) {
-4            st.push(root);
-5            root = root->left;
-6        }
-7    }
-8public:
-9    int kthSmallest(TreeNode* root, int k) {
-10        stack<TreeNode*> st;
-11        pushAll(root, st);
-12        while (!st.empty()) {
-13            auto node = st.top();
-14            st.pop();
-15            if (--k == 0)
-16                return node->val;
-17            pushAll(node->right, st);
-18        }
-19
-20        return -1;
-21    }
-22};
+// Last updated: 12/15/2026, 9:28:27 PM
+1
+2class Solution {
+3    void func(TreeNode* root , int &k,int &ans ){
+4        if(!root)return ;
+5        func(root->left , k,ans);
+6        k--;
+7        if(k==0) ans = root->val;
+8        func(root->right , k,ans);
+9    }
+10public:
+11    int kthSmallest(TreeNode* root, int k) {
+12        int ans ;
+13        func(root,k,ans);
+14        return ans ;
+15    }
+16};
