@@ -1,31 +1,28 @@
-// Last updated: 11/2/2026, 3:14:21 PM
+// Last updated: 12/17/2026, 1:42:06 AM
 1class Solution {
 2public:
 3    int ladderLength(string beginWord, string endWord,
 4                     vector<string>& wordList) {
 5        unordered_set<string> st(wordList.begin(), wordList.end());
-6        if (!st.count(endWord))
-7            return 0;
-8        queue<pair<string, int>> q;
-9        q.push({beginWord, 1});
-10        while (!q.empty()) {
-11            auto [word, cnt] = q.front();
-12            q.pop();
-13            if (word == endWord)
-14                return cnt;
-15            for (int i = 0; i < word.size(); i++) {
-16                char orig = word[i];
-17                for (char ch = 'a'; ch <= 'z'; ch++) {
-18                    word[i] = ch;
-19                    if (st.count(word)) {
-20                        q.push({word, cnt + 1});
-21                        st.erase(word);
-22                    }
-23                }
-24                word[i] = orig;
-25            }
-26        }
-27
-28        return 0;
-29    }
-30};
+6        queue<pair<int, string>> q;
+7        q.push({1, beginWord});
+8        while (!q.empty()) {
+9            auto [cnt, word] = q.front();
+10            q.pop();
+11            if (word == endWord)
+12                return cnt;
+13            for (int i = 0; i < word.size(); i++) {
+14                char ch = word[i];
+15                for (char c = 'a'; c <= 'z'; c++) {
+16                    word[i] = c;
+17                    if (st.count(word)) {
+18                        q.push({cnt + 1, word});
+19                        st.erase(word);
+20                    }
+21                    word[i] = ch;
+22                }
+23            }
+24        }
+25        return 0;
+26    }
+27};
