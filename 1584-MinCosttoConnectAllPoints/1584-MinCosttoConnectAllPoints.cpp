@@ -1,4 +1,4 @@
-// Last updated: 11/17/2026, 4:06:58 PM
+// Last updated: 12/17/2026, 12:39:19 AM
 1class Solution {
 2public:
 3    int minCostConnectPoints(vector<vector<int>>& points) {
