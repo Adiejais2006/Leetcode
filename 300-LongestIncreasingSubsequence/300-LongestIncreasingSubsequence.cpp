@@ -1,20 +1,22 @@
-// Last updated: 11/3/2026, 11:16:13 PM
+// Last updated: 12/18/2026, 12:24:57 AM
 1class Solution {
-2public:
-3    int lengthOfLIS(vector<int>& nums) {
-4        int n = nums.size();
-5        vector<int> dp(n, 1);
-6        int maxi = -1;
-7        for (int i = 0; i < n; i++) {
-8            for (int j = 0; j < i; j++) {
-9                if (nums[j] < nums[i]) {
-10                    if (1 + dp[j] > dp[i]) {
-11                        dp[i] = max(1 + dp[j], dp[i]);
-12                    }
-13                }
-14            }
-15            maxi = max(maxi, dp[i]);
-16        }
-17        return maxi;
-18    }
-19};
+2    int func(int i, int prev, vector<int>& nums, vector<vector<int>>& dp) {
+3        if (i < 0)
+4            return 0;
+5        if (dp[i][prev + 1] != -1)
+6            return dp[i][prev + 1];
+7        int notpick = func(i - 1, prev, nums, dp);
+8        int pick = 0;
+9        if (prev == -1 || nums[prev] > nums[i]) {
+10            pick = 1 + func(i - 1, i, nums, dp);
+11        }
+12        return dp[i][prev + 1] = max(pick, notpick);
+13    }
+14
+15public:
+16    int lengthOfLIS(vector<int>& nums) {
+17        int n = nums.size();
+18        vector<vector<int>> dp(n, vector<int>(n+1, -1));
+19        return func(n - 1, -1, nums, dp);
+20    }
+21};
