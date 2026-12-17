@@ -1,18 +1,12 @@
-// Last updated: 12/17/2026, 4:52:29 PM
+// Last updated: 12/17/2026, 4:55:22 PM
 1class Solution {
-2    int func(int n, vector<int>& dp) {
-3        if (n == 0)
-4            return 1;
-5        if (n < 0)
-6            return 0;
-7        if (dp[n] != -1)
-8            return dp[n];
-9        return dp[n] = func(n - 1, dp) + func(n - 2, dp);
+2public:
+3    int climbStairs(int n) {
+4        vector<int> dp(n + 1, -1);
+5        dp[0] = 1;
+6        for (int i = 1; i <= n; i++) {
+7            dp[i] = dp[i - 1] + ((i > 1) ? dp[i - 2] : 0);
+8        }
+9        return dp[n];
 10    }
-11
-12public:
-13    int climbStairs(int n) {
-14        vector<int> dp(n + 1, -1);
-15        return func(n, dp);
-16    }
-17};
+11};
