@@ -1,17 +1,20 @@
-// Last updated: 9/24/2026, 1:33:32 PM
+// Last updated: 12/17/2026, 5:17:17 PM
 1class Solution {
-2public:
-3    int rob(vector<int>& nums) {
-4        int n = nums.size();
-5        int prev = nums[0];
-6        int prev2= 0;
-7        for (int i = 1; i < n; i++) {
-8            int take = nums[i] + ((i > 1) ? prev2 : 0);
-9            int nottake = prev;
-10            int cur =  max(take, nottake);
-11            prev2=prev;
-12            prev =cur;
-13        }
-14        return prev;
-15    }
-16};
+2    int func(int i, vector<int>& nums,vector<int>&dp) {
+3        if (i < 0)
+4            return 0;
+5        if (i == 0)
+6            return nums[0];
+7        if(dp[i]!=-1)return dp[i];
+8        int nottake = func(i - 1, nums,dp);
+9        int take = nums[i] + func(i - 2, nums,dp);
+10        return dp[i] =  max(take, nottake);
+11    }
+12
+13public:
+14    int rob(vector<int>& nums) {
+15        int n = nums.size();
+16        vector<int>dp(n , -1);
+17        return func(n - 1, nums,dp);
+18    }
+19};
