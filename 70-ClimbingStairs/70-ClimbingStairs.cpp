@@ -1,14 +1,18 @@
-// Last updated: 9/24/2026, 12:22:15 PM
+// Last updated: 12/17/2026, 4:52:29 PM
 1class Solution {
-2public:
-3    int climbStairs(int n) {
-4        int prev1 = 1;
-5        int prev2 = 1;
-6        for (int i = 2; i <= n; i++) {
-7            int curr = prev1 + prev2;
-8            prev1 = prev2;
-9            prev2 = curr;
-10        }
-11        return prev2;
-12    }
-13};
+2    int func(int n, vector<int>& dp) {
+3        if (n == 0)
+4            return 1;
+5        if (n < 0)
+6            return 0;
+7        if (dp[n] != -1)
+8            return dp[n];
+9        return dp[n] = func(n - 1, dp) + func(n - 2, dp);
+10    }
+11
+12public:
+13    int climbStairs(int n) {
+14        vector<int> dp(n + 1, -1);
+15        return func(n, dp);
+16    }
+17};
