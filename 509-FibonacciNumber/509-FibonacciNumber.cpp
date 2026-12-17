@@ -1,11 +1,13 @@
-// Last updated: 12/17/2026, 4:42:30 PM
+// Last updated: 12/17/2026, 4:45:23 PM
 1class Solution {
-2    unordered_map<int,int>mpp;
-3public:
-4    int fib(int n) {
-5        if(n<=0)return 0 ; 
-6        if(n==1)return 1;
-7        if(mpp.find(n)!=mpp.end())return mpp[n];
-8        return mpp[n] =  fib(n-1) + fib(n-2);
-9    }
-10};
+2public:
+3    int fib(int n) {
+4        unordered_map<int, int> mpp;
+5        mpp[0] = 0;
+6        mpp[1] = 1;
+7        for (int i = 2; i <= n; i++) {
+8            mpp[i] = mpp[i - 1] + mpp[i- 2];
+9        }
+10        return mpp[n];
+11    }
+12};
