@@ -1,14 +1,14 @@
-// Last updated: 7/18/2026, 2:07:12 PM
-class Solution {
-public:
-    bool canJump(vector<int>& nums) {
-         int maxIndex = 0;
-        for (int i = 0; i < nums.size(); i++) {
-            if (i > maxIndex) {
-                return false;
-            }
-            maxIndex = max(maxIndex, i + nums[i]);
-        }
-        return true;
-    }
-};
+// Last updated: 12/19/2026, 1:43:14 AM
+1class Solution {
+2public:
+3    bool canJump(vector<int>& nums) {
+4         int maxIndex = 0;
+5        for (int i = 0; i < nums.size(); i++) {
+6            if (i > maxIndex) {
+7                return false;
+8            }
+9            maxIndex = max(maxIndex, i + nums[i]);
+10        }
+11        return true;
+12    }
+13};
