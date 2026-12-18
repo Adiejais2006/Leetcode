@@ -1,10 +1,10 @@
-// Last updated: 12/19/2026, 12:16:30 AM
+// Last updated: 12/19/2026, 12:17:51 AM
 1class Solution {
 2public:
 3    int maxProfit(int k, vector<int>& prices) {
 4        int n = prices.size();
-5        vector<vector<int>> prev(2, vector<int>(k + 1, 0));
-6        vector<vector<int>> curr(2, vector<int>(k + 1, 0));
+5        vector<vector<int>> prev(2, vector<int>(k+1, 0));
+6        vector<vector<int>> curr(2, vector<int>(k+1, 0));
 7        for (int i = n - 1; i >= 0; i--) {
 8            for (int buy = 0; buy <= 1; buy++) {
 9                for (int times = 1; times <= k; times++) {
