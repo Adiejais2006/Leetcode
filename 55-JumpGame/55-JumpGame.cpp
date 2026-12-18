@@ -1,4 +1,4 @@
-// Last updated: 12/19/2026, 1:43:14 AM
+// Last updated: 12/19/2026, 1:43:20 AM
 1class Solution {
 2public:
 3    bool canJump(vector<int>& nums) {
