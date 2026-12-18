@@ -1,4 +1,4 @@
-// Last updated: 10/21/2026, 7:02:42 PM
+// Last updated: 12/19/2026, 12:16:30 AM
 1class Solution {
 2public:
 3    int maxProfit(int k, vector<int>& prices) {
