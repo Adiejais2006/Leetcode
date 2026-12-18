@@ -1,24 +1,25 @@
-// Last updated: 10/21/2026, 6:26:36 PM
+// Last updated: 12/18/2026, 10:44:03 PM
 1class Solution {
-2
-3public:
-4    int maxProfit(vector<int>& prices) {
-5        int n = prices.size();
-6        vector<int> next(2, 0);
-7        vector<int> curr(2, 0);
-8        for (int i = n - 1; i >= 0; i--) {
-9            for (int buy = 0; buy <= 1; buy++) {
-10                int profit = 0;
-11                if (buy) {
-12                    profit = max(next[1], -prices[i] + next[0]);
-13                }
-14                if (!buy) {
-15                    profit = max(next[0], prices[i] + next[1]);
-16                }
-17                curr[buy] = profit;
-18            }
-19            next = curr;
-20        }
-21        return curr[1];
-22    }
-23};
+2    int func(int i, int buy, vector<int>& prices, vector<vector<int>>& dp) {
+3        if (i == prices.size())
+4            return 0;
+5        if (dp[i][buy] != -1)
+6            return dp[i][buy];
+7        int profit = 0;
+8        if (buy) {
+9            return dp[i][buy] = max(-prices[i] + func(i + 1, 0, prices, dp),
+10                       func(i + 1, 1, prices, dp));
+11        } else {
+12            return dp[i][buy] = max(prices[i] + func(i + 1, 1, prices, dp),
+13                       func(i + 1, 0, prices, dp));
+14        }
+15        return dp[i][buy] = profit;
+16    }
+17
+18public:
+19    int maxProfit(vector<int>& prices) {
+20        int n = prices.size();
+21        vector<vector<int>> dp(n, vector<int>(2, -1));
+22        return func(0, 1, prices, dp);
+23    }
+24};
