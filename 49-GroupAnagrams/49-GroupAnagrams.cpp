@@ -1,19 +1,20 @@
-// Last updated: 11/9/2026, 3:18:02 PM
+// Last updated: 12/21/2026, 8:55:48 PM
 1class Solution {
 2public:
 3    vector<vector<string>> groupAnagrams(vector<string>& strs) {
-4        int n = strs.size();
-5        vector<vector<string>> ans;
-6        unordered_map<string, vector<string>> mpp;
-7        for (auto it : strs) {
-8            string temp=it;
-9            sort(temp.begin(),temp.end());
-10            mpp[temp].push_back(it);
-11        }
-12
+4        vector<vector<string>> ans;
+5        map<vector<int>, vector<string>> mpp;
+6        for (auto it : strs) {
+7            vector<int> temp(26, 0);
+8            for (auto i : it) {
+9                temp[i - 'a']++;
+10            }
+11            mpp[temp].push_back(it);
+12        }
 13        for (auto it : mpp) {
 14            ans.push_back(it.second);
 15        }
-16        return ans;
-17    }
-18};
+16
+17        return ans;
+18    }
+19};
