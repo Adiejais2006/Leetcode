@@ -1,42 +1,37 @@
-// Last updated: 12/9/2026, 12:10:58 AM
+// Last updated: 12/23/2026, 5:02:56 PM
 1class Solution {
 2public:
 3    string minWindow(string s, string t) {
-4        int n = s.size();
+4         int n = s.size();
 5        int m = t.size();
-6        if (m > n)
-7            return "";
-8        vector<int> need(256, 0);
-9        vector<int> have(256, 0);
-10        int req = 0;
-11        for (auto it : t) {
-12            if (need[it] == 0)
-13                req++;
-14            need[it]++;
-15        }
-16        int l = 0;
-17        int start = -1;
-18        int end = -1;
-19        int len = INT_MAX;
-20        int match = 0;
-21        for (int r = 0; r < n; r++) {
-22            have[s[r]]++;
-23            if (need[s[r]] == have[s[r]])
-24                match++;
-25            while (match == req) {
-26                if (len > r - l + 1) {
-27                    len = r - l + 1;
-28                    start = l;
-29                    end = r;
-30                }
-31                have[s[l]]--;
-32                if (have[s[l]] < need[s[l]])
-33                    match--;
-34                l++;
-35            }
-36        }
-37        if (start == -1)
-38            return "";
-39        return s.substr(start, len);
-40    }
-41};
+6        if (m > n || m == 0) return "";
+7        unordered_map<char, int> from, to;
+8        for (auto it : t) {
+9            from[it]++;
+10        }
+11        int req = from.size();
+12        int matched = 0;
+13        int l = 0, r = 0;
+14        int minLen = INT_MAX;
+15        int startIndex = 0;
+16        while (r < n) {
+17            to[s[r]]++;
+18            if (from.count(s[r]) && to[s[r]] == from[s[r]]) {
+19                matched++;
+20            }
+21            while (matched == req) {
+22                if (r - l + 1 < minLen) {
+23                    minLen = r - l + 1;
+24                    startIndex = l;
+25                }
+26                to[s[l]]--;
+27                if (from.count(s[l]) && to[s[l]] < from[s[l]]) {
+28                    matched--;
+29                }
+30                l++;
+31            }
+32            r++;
+33        }
+34        return minLen == INT_MAX ? "" : s.substr(startIndex, minLen);
+35    }
+36};
