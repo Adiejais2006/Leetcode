@@ -1,20 +1,25 @@
-// Last updated: 7/20/2026, 1:19:25 AM
+// Last updated: 12/23/2026, 2:43:39 PM
 1class Solution {
 2public:
 3    bool isPalindrome(string s) {
-4        int n = s.size();
-5        int i = 0;
-6        int j = n - 1;
-7        while (i < j) {
-8            while (i < j && !isalnum(s[i]))
-9                i++;
-10            while (i < j && !isalnum(s[j]))
-11                j--;
-12            if (tolower(s[i]) != tolower(s[j]))
-13                return false;
-14            i++;
-15            j--;
-16        }
-17        return true;
-18    }
-19};
+4        int i = 0;
+5        int j = s.size() - 1;
+6        while (i < j) {
+7            if (!isalnum(s[i])) {
+8                i++;
+9                continue;
+10            }
+11            if (!isalnum(s[j])) {
+12                j--;
+13                continue;
+14            }
+15            if (tolower(s[i]) != tolower(s[j]))
+16                return false;
+17            else {
+18                i++;
+19                j--;
+20            }
+21        }
+22        return true;
+23    }
+24};
