@@ -1,17 +1,17 @@
-// Last updated: 12/23/2026, 2:44:31 PM
+// Last updated: 12/23/2026, 2:45:05 PM
 1class Solution {
 2public:
 3    bool isPalindrome(string s) {
-4        int i = 0;
-5        int j = s.size() - 1;
-6        while (i < j) {
-7            if (!isalnum(s[i])) {
-8                i++;
-9                continue;
+4        int n  = s.size(); 
+5        int i = 0;
+6        int j = n - 1;
+7        while (i < j) {
+8            while (i < j  && !isalnum(s[i])) {
+9                i++;
 10            }
-11            if (!isalnum(s[j])) {
+11            while( i < j &&  !isalnum(s[j])) {
 12                j--;
-13                continue;
+13               
 14            }
 15            if (tolower(s[i]) != tolower(s[j]))
 16                return false;
