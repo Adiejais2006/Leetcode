@@ -1,4 +1,4 @@
-// Last updated: 12/23/2026, 2:06:26 PM
+// Last updated: 12/23/2026, 2:06:44 PM
 1class Solution {
 2    bool checker(char currNum, int row, int col, vector<vector<char>>& board) {
 3        int n = board.size();
